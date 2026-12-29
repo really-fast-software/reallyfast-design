@@ -1,0 +1,4 @@
+.DS_Store
+blood/.blood/
+__pycache__/
+*.pyc

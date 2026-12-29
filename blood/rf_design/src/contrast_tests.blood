@@ -1,0 +1,63 @@
+namespace rf_design;
+
+// `ui.Color.srgb` stores linear sRGB in `r`, `g`, `b`.
+fn rel_luminance(c: ui.Color) -> f64 {
+    0.2126 * c.r.to_f64() + 0.7152 * c.g.to_f64() + 0.0722 * c.b.to_f64()
+}
+
+fn contrast_ratio(a: ui.Color, b: ui.Color) -> f64 {
+    let la = rel_luminance(a)
+    let lb = rel_luminance(b)
+    let hi = std.f64.max(la, lb)
+    let lo = std.f64.min(la, lb)
+    (hi + 0.05) / (lo + 0.05)
+}
+
+test "DesignTokens meets WCAG AA contrast across all 4 modes x all 3 accents and preserves monotonic elevation" {
+    let modes: [ThemeMode; 4] = [.Dark, .Light, .Sepia, .Night]
+    let accents: [AppAccent; 3] = [.Cobalt, .SignalOrange, .Neutral]
+    for acc in accents {
+        for m in modes {
+            let k = DesignTokens.of(m, acc)
+            // Primary, secondary, tertiary inks & semantic colors pass WCAG AA on every solid surface.
+            for surf in [k.stage, k.sidebar, k.chrome, k.control, k.input, k.panel, k.panel_alt, k.sel_bg] {
+                assert contrast_ratio(k.ink, surf) >= 7.0
+                assert contrast_ratio(k.ink2, surf) >= 4.5
+                assert contrast_ratio(k.ink3, surf) >= 4.5
+                assert contrast_ratio(k.ok, surf) >= 4.5
+                assert contrast_ratio(k.warn, surf) >= 4.5
+                assert contrast_ratio(k.err, surf) >= 4.5
+                assert contrast_ratio(k.info, surf) >= 4.5
+            }
+            // Primary CTA text on accent_fill / accent_hover / accent_pressed meets WCAG AA (>= 4.5:1).
+            assert contrast_ratio(k.on_accent, k.accent_fill) >= 4.5
+            assert contrast_ratio(k.on_accent, k.accent_hover) >= 4.5
+            assert contrast_ratio(k.on_accent, k.accent_pressed) >= 4.5
+            // Accent ink text on chrome, sidebar & panel meets WCAG AA.
+            assert contrast_ratio(k.accent_ink, k.chrome) >= 4.5
+            assert contrast_ratio(k.accent_ink, k.sidebar) >= 4.5
+            assert contrast_ratio(k.accent_ink, k.panel) >= 4.5
+            // Composited error wash & active states pass WCAG AA.
+            let cg_bg = k.tint_on(k.chrome, k.err, 0.12f32)
+            assert contrast_ratio(k.err, k.err_wash(cg_bg)) >= 4.5
+            assert contrast_ratio(k.err, k.err_hover(cg_bg)) >= 4.5
+            assert contrast_ratio(k.ink2, k.active_on(k.chrome)) >= 4.5
+            assert contrast_ratio(k.ink2, k.active_on(k.sidebar)) >= 4.5
+            assert contrast_ratio(k.ink2, k.pressed_on(k.sidebar)) >= 4.5
+        }
+    }
+    // Strict monotonic elevation ladder in Dark & Night: stage < sidebar < chrome < control; input < chrome.
+    for m in [ThemeMode.Dark, ThemeMode.Night] {
+        let k = DesignTokens.of(m, .Cobalt)
+        assert rel_luminance(k.stage) < rel_luminance(k.sidebar)
+        assert rel_luminance(k.sidebar) < rel_luminance(k.chrome)
+        assert rel_luminance(k.chrome) < rel_luminance(k.control)
+        assert rel_luminance(k.input) < rel_luminance(k.chrome)
+    }
+    // Light & Sepia: stage steps darker than pure paper control so white document edges stay crisp.
+    for m in [ThemeMode.Light, ThemeMode.Sepia] {
+        let k = DesignTokens.of(m, .Cobalt)
+        assert rel_luminance(k.stage) < rel_luminance(k.control)
+        assert rel_luminance(k.chrome) <= rel_luminance(k.control)
+    }
+}
