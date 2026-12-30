@@ -289,7 +289,7 @@ pub fn DesignTokens.of(m: ThemeMode, acc: AppAccent) -> DesignTokens {
             hairline: ui.Color.srgb(44u8, 44u8, 49u8, 1.00f32),
             strong: ui.Color.srgb(76u8, 78u8, 88u8, 1.00f32),
             ink: ui.Color.srgb(242u8, 242u8, 245u8, 1.00f32),
-            ink2: ui.Color.srgb(186u8, 186u8, 196u8, 1.00f32),
+            ink2: ui.Color.srgb(198u8, 198u8, 208u8, 1.00f32),
             ink3: ui.Color.srgb(162u8, 162u8, 172u8, 1.00f32),
             accent: a.accent,
             accent_fill: a.accent_fill,
