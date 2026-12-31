@@ -11,7 +11,7 @@ Instant, local-first PDF and book publishing tools — zero Electron, zero accou
 | App | What it does | Platforms | Download |
 |---|---|---|---|
 | **ReallyFastPDF** | Open 500-page illustrated PDFs instantly — live multi-PDF folder search, Smart Copy, forms, markup, signatures, and OCR. | macOS, Windows, iOS, Android, Chrome | [reallyfastpdf.com](https://reallyfastpdf.com/) |
-| **Really Fast Layout** | Direct-manipulation WYSIWYG book & TTRPG layout studio (Studio app, CLI & MCP server) — live CMYK soft-proofing, dynamic cover wraps, custom typefaces, and 6-channel export. | macOS (Apple Silicon Beta) | [Download Beta](https://seconds-0.github.io/reallyfastlayout-releases/) |
+| **Really Fast Layout** | Direct-manipulation WYSIWYG book & TTRPG layout studio (Studio app, CLI & MCP server) — live CMYK soft-proofing, dynamic cover wraps, custom typefaces, and 6-channel export. | macOS (Apple Silicon Beta) | [Download Beta](https://reallyfastsoftware.com/layout/) |
 
 ### Public Repositories
 
