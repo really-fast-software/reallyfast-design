@@ -1,23 +1,23 @@
 # Really Fast Software
 
-**Native, zero-bloat, 120 Hz creative and document tools built in Pure Blood.**
+**Software that never makes you wait.**
 
-No Electron. No accounts. No subscriptions. Local-first software engineered for people who care about speed, typography, and craft.
+Instant, local-first PDF and book publishing tools — zero Electron, zero accounts, zero subscriptions.
 
 ---
 
 ### Flagship Applications
 
-| App | What it does | Platforms | Link |
+| App | What it does | Platforms | Download |
 |---|---|---|---|
-| **ReallyFastPDF** | The fastest PDF viewer and editor in the world — 120 Hz Metal rendering, live multi-PDF folder search, inline forms/markup/signatures, Smart Copy, zero dependencies. | macOS, Windows, Android, iOS, Chrome | [reallyfastpdf.com](https://reallyfastpdf.com/) |
-| **Really Fast Layout** | Print-ready book and TTRPG layout studio (Studio app, CLI & MCP server) — live 120 Hz CMYK soft-proofing, 300-DPI TAC ink map, C·M·Y·K plates, dynamic cover wrap, 6-channel press/EPUB/VTT export. | macOS | [reallyfastsoftware.com](https://reallyfastsoftware.com/) |
+| **ReallyFastPDF** | Open 500-page illustrated PDFs instantly — live multi-PDF folder search, Smart Copy, forms, markup, signatures, and OCR. | macOS, Windows, iOS, Android, Chrome | [reallyfastpdf.com](https://reallyfastpdf.com/) |
+| **Really Fast Layout** | Direct-manipulation WYSIWYG book & TTRPG layout studio (Studio app, CLI & MCP server) — live CMYK soft-proofing, dynamic cover wraps, custom typefaces, and 6-channel export. | macOS (Apple Silicon Beta) | [Download Beta](https://seconds-0.github.io/reallyfastlayout-releases/) |
 
-### Shared Foundations
+### Public Repositories
 
-- **[reallyfast-design](https://github.com/reallyfastsoftware/reallyfast-design)** — Unified Craft Design System (`tokens.json` → Pure-Blood `rf_design` + `web/tokens.css`, WCAG AA contrast verified across 4 modes).
-- **[reallyfast-feedback](https://github.com/reallyfastsoftware/reallyfast-feedback)** — Privacy-first anonymous in-app feedback & personal `/reply` relay (`feedback.reallyfastsoftware.com`).
+- **[reallyfastsoftware.com](https://github.com/really-fast-software/reallyfastsoftware.com)** — Official website, `/how-it-works/` technical architecture, and `/llms.txt` agent surface.
+- **[reallyfast-design](https://github.com/really-fast-software/reallyfast-design)** — Shared Craft Design System (`tokens.json` → Pure-Blood `rf_design` + `web/tokens.css`, WCAG AA contrast verified across 4 modes).
 
 ---
 
-[reallyfastsoftware.com](https://reallyfastsoftware.com/)
+[reallyfastsoftware.com](https://reallyfastsoftware.com/) · [How It Works](https://reallyfastsoftware.com/how-it-works/) · [llms.txt](https://reallyfastsoftware.com/llms.txt)

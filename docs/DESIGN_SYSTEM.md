@@ -36,7 +36,7 @@ Every token combination is verified mechanically in Pure Blood (`blood/rf_design
 
 ### Pure-Blood Apps (`rfl_app`, `rfp_app`)
 ```sh
-blood pkg add https://github.com/reallyfastsoftware/reallyfast-design \
+blood pkg add https://github.com/really-fast-software/reallyfast-design \
   --name=rf_design --path=blood/rf_design --branch=main
 ```
 ```blood
