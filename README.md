@@ -18,6 +18,8 @@ Single source of truth for visual design tokens shared across all **Really Fast 
 - `scripts/generate.py` — Deterministic generator (`--check` fails CI on any drift).
 - `blood/rf_design/` — Pure-Blood package (`rf_design.DesignTokens`, `ThemeMode`, `AppAccent`, WCAG AA contrast & elevation tests).
 - `web/tokens.css` — Generated CSS custom properties (`--rf-*`) for `reallyfastsoftware.com` and product sites.
+- `docs/DESIGN_SYSTEM.md` — Craft visual tokens, elevation ladder, and WCAG AA contrast contract.
+- `docs/DESIGN_STANDARDS.md` — Suite-wide Native Desktop UX (OS menus, Page View vs. Canvas View, zero-state + 10 starter templates, `⌘K` Command Palette) and **Agent Experience (AX) Standards** (Pure-Blood CLI + MCP, visual coordinate grounding, `freeRects` layout inspection, declarative create + surgical edit).
 
 ## Commands
 

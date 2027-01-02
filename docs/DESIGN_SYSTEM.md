@@ -2,6 +2,7 @@
 
 **Version:** 1.0.0 · **Source of Truth:** [`tokens/tokens.json`](../tokens/tokens.json)
 **Generated Targets:** [`blood/rf_design/src/tokens.blood`](../blood/rf_design/src/tokens.blood) · [`web/tokens.css`](../web/tokens.css)
+**Product & Agent Experience Standards:** [`DESIGN_STANDARDS.md`](./DESIGN_STANDARDS.md)
 
 ## 1. Philosophy
 
